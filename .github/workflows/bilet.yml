@@ -1,0 +1,39 @@
+name: Bilet kontrol
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # her 5 dakikada bir (GitHub'ın izin verdiği en sık aralık)
+  workflow_dispatch:         # elle de çalıştırabilirsin
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Önceki çalıştırmada satışta olan biletlerin listesini geri yükle.
+      # Böylece "yeni düşen bilet" ile "zaten satışta olan" ayırt edilir.
+      - name: Önceki durumu geri yükle
+        uses: actions/cache/restore@v4
+        with:
+          path: durum.json
+          key: bilet-durum-${{ github.run_id }}
+          restore-keys: |
+            bilet-durum-
+
+      - name: Sayfayı kontrol et
+        env:
+          # Bubilet Perma sanatçı sayfası:
+          SAYFA_URL: "https://www.bubilet.com.tr/sanatci/perma"
+          # İsteğe bağlı telefon bildirimi için (Settings > Secrets > Actions)
+          NTFY_KONU: ${{ secrets.NTFY_KONU }}
+          DURUM_DOSYA: durum.json
+        run: python3 bilet_kontrol.py
+
+      # Uyarı verilse de (iş başarısız olsa da) güncel durumu kaydet.
+      - name: Yeni durumu kaydet
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: durum.json
+          key: bilet-durum-${{ github.run_id }}
