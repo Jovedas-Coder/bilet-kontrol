@@ -1,0 +1,5 @@
+23 etkinlik bulundu, 3 tanesi şu an satışta.
+  SATIŞTA: Antalya - The Bar Kaleiçi - 22 Oca 2027 18:00 - 1240 TL  (https://www.bubilet.com.tr/antalya/etkinlik/perma)
+  SATIŞTA: Antalya - Alanya Holly Stone - 23 Oca 2027 18:00 - 1240 TL  (https://www.bubilet.com.tr/antalya/etkinlik/perma)
+  SATIŞTA: Edirne - Black Corner Pub Edirne - 29 Oca 2027 18:00 - 1470 TL  (https://www.bubilet.com.tr/edirne/etkinlik/perma)
+İlk çalıştırma: durum kaydedildi, uyarı verilmedi.
